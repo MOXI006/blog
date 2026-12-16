@@ -1,0 +1,2 @@
+/* 由 build.js 根据 site.config.js 的 webBg 自动生成 */
+#web_bg{background-image:url('../img/web-bg.svg') !important;}
