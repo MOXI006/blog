@@ -1,0 +1,265 @@
+/* 文章标题前的风车图标：持续旋转
+ * 图标本身（Font Awesome 的 \f863 小风车）由 index.css 的 :before 提供。 */
+@keyframes ccc {
+  0% {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(-1turn);
+  }
+}
+#article-container.post-content h1::before,
+#article-container.post-content h2::before,
+#article-container.post-content h3::before,
+#article-container.post-content h4::before,
+#article-container.post-content h5::before,
+#article-container.post-content h6::before {
+  animation: ccc 2.6s linear infinite;
+}
+/* 各级标题的风车配色 */
+#content-inner.layout h1::before {
+  color: #ef50a8;
+  margin-left: -1.55rem;
+  font-size: 1.3rem;
+  margin-top: -0.23rem;
+}
+#content-inner.layout h2::before {
+  color: #fb7061;
+  margin-left: -1.35rem;
+  font-size: 1.1rem;
+  margin-top: -0.12rem;
+}
+#content-inner.layout h3::before {
+  color: #ffbf00;
+  margin-left: -1.22rem;
+  font-size: 0.95rem;
+  margin-top: -0.09rem;
+}
+#content-inner.layout h4::before {
+  color: #a9e000;
+  margin-left: -1.05rem;
+  font-size: 0.8rem;
+  margin-top: -0.09rem;
+}
+#content-inner.layout h5::before {
+  color: #57c850;
+  margin-left: -0.9rem;
+  font-size: 0.7rem;
+  margin-top: 0;
+}
+#content-inner.layout h6::before {
+  color: #5ec1e0;
+  margin-left: -0.9rem;
+  font-size: 0.66rem;
+  margin-top: 0;
+}
+/* 鼠标悬停标题时变蓝并转得更快 */
+#content-inner.layout h1:hover::before,
+#content-inner.layout h2:hover::before,
+#content-inner.layout h3:hover::before,
+#content-inner.layout h4:hover::before,
+#content-inner.layout h5:hover::before,
+#content-inner.layout h6:hover::before {
+  color: #49b1f5;
+  animation: ccc 3.2s linear infinite;
+}
+
+/* 首页大标题 / 副标题 / 社交图标：加深色阴影，保证在浅色背景图上依然清晰 */
+#site-info #site-title,
+#site-subtitle,
+#site_social_icons .social-icon {
+  text-shadow: 0 2px 14px rgba(18, 14, 56, 0.55);
+}
+
+/* 首页标题下方的社交图标（index.css 默认在桌面端隐藏，这里改为始终显示） */
+#page-header #site_social_icons {
+  display: flex;
+  margin: 14px auto 0;
+  width: auto;
+  gap: 22px;
+  justify-content: center;
+  align-items: center;
+}
+#page-header #site_social_icons .social-icon {
+  color: #fff;
+  font-size: 1.3rem;
+  margin: 0;
+  opacity: 0.92;
+  transition: transform 0.3s, opacity 0.3s;
+}
+#page-header #site_social_icons .social-icon:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+/* 深色模式下的卡片底色（style.css 里写死了浅色半透明，这里覆盖为深色半透明） */
+[data-theme='dark'] #recent-posts > .recent-post-item,
+[data-theme='dark'] #aside-content .card-widget,
+[data-theme='dark'] .layout > div:first-child:not(.recent-posts),
+[data-theme='dark'] #post,
+[data-theme='dark'] #page,
+[data-theme='dark'] #archive,
+[data-theme='dark'] #tag,
+[data-theme='dark'] #category {
+  background: rgba(26, 27, 29, 0.62) !important;
+}
+
+/* 选中文字颜色 */
+::selection {
+  background: #49b1f5;
+  color: #fff;
+}
+
+/* 文章内图片圆角 */
+#article-container img {
+  border-radius: 8px;
+}
+
+/* 评论区占位（未开启评论时显示） */
+.comment-placeholder {
+  text-align: center;
+  padding: 34px 16px;
+  color: var(--font-color);
+  opacity: 0.85;
+}
+.comment-placeholder i {
+  display: block;
+  font-size: 2.2rem;
+  color: #49b1f5;
+  margin-bottom: 10px;
+}
+.comment-placeholder p {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.comment-placeholder span {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.comment-placeholder code {
+  background: rgba(127, 127, 127, 0.16);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.comment-placeholder a {
+  color: #49b1f5;
+  text-decoration: underline;
+}
+
+/* Giscus 评论区：撑满宽度，高度由 giscus 自己根据内容调整 */
+#giscus-wrap {
+  width: 100%;
+  min-height: 120px;
+}
+#giscus-wrap .giscus-frame {
+  width: 100%;
+  border: none;
+}
+
+/* 友链页“申请友链”说明文字 */
+.flink-desc {
+  line-height: 1.9;
+}
+
+/* 首页文章卡片摘要：最多显示 3 行，避免长短不一 */
+#recent-posts .recent-post-item .content {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 404 页面：居中显示插画 + 返回按钮（覆盖主题自带的左右分栏布局） */
+.error404 #error-wrap {
+  position: static;
+  transform: none;
+  margin: 0 auto;
+  padding: 90px 20px 60px;
+  max-width: 860px;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.error404 #error-wrap .error-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.error404 #error-wrap .error-content .error-img {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  overflow: visible;
+}
+.error404 #error-wrap .error-content .error-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background-color: transparent;
+  border-radius: 14px;
+  box-shadow: var(--card-box-shadow);
+}
+.error404 #error-wrap .error-content .error-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  margin-top: 8px;
+  text-align: center;
+}
+.error404 #error-wrap .error-content .error-info .error_title {
+  display: none;
+}
+.error404 #error-wrap .error-content .error-info .error_subtitle {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 600;
+  -webkit-line-clamp: unset;
+  display: block;
+  overflow: visible;
+  color: var(--font-color);
+}
+.error404 .error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.error404 .error-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  background: #49b1f5;
+  color: #fff !important;
+  font-size: 0.92rem;
+  box-shadow: 0 4px 12px rgba(73, 177, 245, 0.35);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.error404 .error-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(73, 177, 245, 0.45);
+}
+.error404 .error-btn.ghost {
+  background: rgba(73, 177, 245, 0.12);
+  color: #49b1f5 !important;
+  box-shadow: none;
+}
+
+/* 小屏下卡片摘要不做截断 */
+@media screen and (max-width: 768px) {
+  #recent-posts .recent-post-item .content {
+    display: block;
+  }
+}
+
